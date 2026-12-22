@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>הסרטונים של אלמה</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap');
+:root{color-scheme:light;--sky:#cfeaff;--ink:#14305c;--sun:#ffd23f;--red:#e8453c;--white:#fff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--sky);color:var(--ink);font:18px Fredoka,system-ui,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+button{font:inherit;border:0;border-radius:999px;padding:12px 20px;background:var(--sun);color:var(--ink);cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:24px}
+.card{background:var(--white);border-radius:22px;padding:8px;text-align:right}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
+.card span{display:block;padding:8px 6px 2px}
+#player,#parent{position:fixed;inset:0;display:none;z-index:2}
+#player{background:#000}
+#stage,#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#shield{position:absolute;inset:0;display:grid;place-items:center;background:center/contain no-repeat}
+#shield.stuck{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,35% 35%,35% 65%,65% 65%,65% 35%,35% 35%);background:none!important}
+#shield.playing{background:none!important}
+#shield.playing b{display:none}
+#shield b{width:90px;height:90px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:40px}
+#back{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;background:var(--red);color:#fff}
+#parent{background:var(--sky);overflow:auto;padding:20px}
+input{font:inherit;width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0}
+ul{padding:0}
+nav{display:flex;gap:10px;margin-bottom:16px}
+nav button{flex:1;background:var(--white)}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+select{font:inherit;width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;background:#fff}
+
+:root{--ink:#1d2340}
+body{min-height:100vh;background:#f5f6fb}
+header,nav,#grid{max-width:1040px;margin-inline:auto}
+h1{font-size:24px}
+#gear{font-size:14px;padding:8px 14px;background:none;border:1px solid #c9cde0}
+button{font-weight:500}
+button:focus-visible{outline:3px solid #4a5ae8;outline-offset:2px}
+button:active{opacity:.8}
+nav{background:#e7e9f4;border-radius:16px;padding:5px;gap:5px;margin-bottom:20px}
+nav button{background:none;border-radius:12px;font-size:19px}
+nav button[aria-pressed=true]{background:#4a5ae8;color:#fff}
+#add{background:#4a5ae8;color:#fff}
+.card{border-radius:18px;padding:0;overflow:hidden;box-shadow:0 2px 12px #1d234018;align-self:start}
+.card span{padding:12px 14px}
+#grid>p{grid-column:1/-1;text-align:center;padding:40px 16px}
+#back{background:#000a;font-weight:500}
+input,select{border:1px solid #c9cde0}
+#parent{background:#f5f6fb}
+
+/* kids-look */
+body{background:linear-gradient(#e2f4f1,#f7fbff 45%) fixed}
+h1{color:#14305c}
+nav{background:none;justify-content:center;gap:28px;padding:0}
+nav button{flex:0;background:none;box-shadow:none;font-size:16px;padding:0;color:var(--ink)}
+nav button::before{display:grid;place-items:center;width:68px;height:68px;margin-bottom:6px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #14305c1f;font-size:30px}
+nav button[data-cat=movie]::before{content:'🎬'}
+nav button[data-cat=video]::before{content:'▶️'}
+nav button[aria-pressed=true]{background:none;color:#0b7a70;font-weight:700}
+nav button[aria-pressed=true]::before{background:#14a89a;box-shadow:0 0 0 5px #14a89a33}
+.card{border-radius:22px;box-shadow:0 6px 18px #14305c1f}
+.card span{font-size:18px}
+#add{background:#0b7a70}
+@media(orientation:landscape) and (max-height:520px){
+ #grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+ .card{flex:0 0 46%;scroll-snap-align:start}
+ nav button::before{display:none}
+}
+
+/* more-kids */
+body{background:linear-gradient(#8fdcff,#e4f7ff 55%,#fff1b8) fixed}
+h1{font-size:28px;font-weight:700}
+#gear{opacity:.6;font-size:12px}
+nav button{font-size:22px;font-weight:700}
+nav button::before{width:96px;height:96px;font-size:46px;border:5px solid #fff}
+nav button[data-cat=movie]::before{background:#ff8a65}
+nav button[data-cat=video]::before{background:#9b7bff}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button[aria-pressed=true]::before{box-shadow:0 0 0 6px var(--sun);transform:scale(1.06)}
+.card{border:6px solid #fff;border-radius:32px;box-shadow:0 8px 0 #2bb3a3}
+.card:nth-child(3n+2){box-shadow:0 8px 0 #ff8a65}
+.card:nth-child(3n){box-shadow:0 8px 0 #9b7bff}
+.card span{font-size:22px;font-weight:700;text-align:center}
+#back{font-size:24px;padding:14px 26px;background:var(--red);border:4px solid #fff}
+#shield b{width:120px;height:120px;font-size:54px;border:6px solid #fff}
+
+
+
+nav button.pic::before{content:''!important;display:block!important;width:120px;height:120px;margin-inline:auto;background:var(--pic) center/cover!important;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){nav button.pic::before{animation:none}}
+nav button[data-cat=movie]:not(.pic)::before{content:'🐕';font-size:54px}
+nav button[data-cat=video]:not(.pic)::before{content:'🐈';font-size:54px}
+
+/* butterflies-flowers */
+body{background:linear-gradient(#f3e8ff,#ffeaf3 55%,#e4f6df) fixed;color:#4a2c5e}
+h1{color:#7b3fa0;text-shadow:0 3px 0 #fff}
+h1::before{content:'🌸 '}
+h1::after{content:' 🦋';display:inline-block;animation:fly 3s ease-in-out infinite}
+nav button[data-cat=movie]:not(.pic)::before{content:'🦋';background:#e6d4ff}
+nav button[data-cat=video]:not(.pic)::before{content:'🌷';background:#ffd3e4}
+nav button[aria-pressed=true]{color:#7b3fa0}
+nav button[aria-pressed=true]::before{box-shadow:0 0 0 6px #c58be8}
+.card,.card:nth-child(n){border:6px solid #fff;box-shadow:0 8px 0 #e79ac0;position:relative;overflow:visible}
+.card:nth-child(even){box-shadow:0 8px 0 #b79ae8}
+.card::after{content:'🌼';position:absolute;top:-16px;left:-10px;font-size:34px}
+.card img{border-radius:22px}
+#back,#add{background:#8e4bb5}
+#shield b{background:#ffd3e4;color:#7b3fa0}
+body::after{content:'🌷 🌸 🌼 🌺 🌻 🌷';display:block;text-align:center;font-size:36px;padding:18px 0}
+@keyframes fly{50%{transform:translateY(-8px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){h1::after{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>הסרטונים של אלמה</h1><button id="gear">להורים</button></header>
+<nav><button data-cat="movie" aria-pressed="true">סרטים</button><button data-cat="video" aria-pressed="false">סרטונים</button></nav>
+<main id="grid"></main>
+<div id="player"><div id="stage"></div><div id="shield"><b>▶</b></div><button id="back">חזרה</button></div>
+<div id="parent">
+ <button id="close">סגירה</button>
+ <h2>הוספת סרטון</h2>
+ <input id="url" placeholder="קישור מיוטיוב" dir="ltr">
+ <input id="name" placeholder="שם הסרטון (לא חובה)">
+ <select id="cat" aria-label="קטגוריה"><option value="movie">סרטים</option><option value="video">סרטונים</option></select>
+ <button id="add">הוספה</button>
+ <p id="msg" role="status"></p>
+ <h2>תמונות לכפתורים</h2>
+ <label>תמונה לסרטים<input type="file" accept="image/*" data-pic="movie"></label>
+ <label>תמונה לסרטונים<input type="file" accept="image/*" data-pic="video"></label>
+ <h2>הסרטונים ברשימה</h2>
+ <ul id="list"></ul>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=id=>document.getElementById(id);
+let videos=[];try{videos=JSON.parse(localStorage.getItem('videos'))||[]}catch{}
+const save=()=>{try{localStorage.setItem('videos',JSON.stringify(videos))}catch{$('msg').textContent='השמירה נכשלה. בדקו שאינכם בגלישה פרטית.'}};
+if(!videos.some(v=>v.id==='kKpFDc-Aqaw')){let done;try{done=localStorage.getItem('seeded')}catch{}if(!done){videos.push({id:'kKpFDc-Aqaw',cat:'movie'});save();try{localStorage.setItem('seeded','1')}catch{}}}
+let tab='movie';
+const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+function render(){
+ const shown=videos.filter(v=>(v.cat||'video')===tab);
+ $('grid').replaceChildren(...shown.map(v=>{const b=el('button');b.className='card';const i=el('img');i.src=thumb(v.id);i.alt=v.name||'סרטון';b.append(i);if(v.name)b.append(el('span',v.name));b.onclick=()=>play(v.id);return b}));
+ if(!shown.length)$('grid').append(el('p','עדיין אין כאן כלום. לחצו על "להורים" כדי להוסיף.'));
+ $('list').replaceChildren(...videos.map((v,n)=>{const li=el('li',(v.name||v.id)+' ('+(v.cat==='movie'?'סרט':'סרטון')+')'),d=el('button','מחיקה');d.onclick=()=>{videos.splice(n,1);save();render()};li.append(d);return li}));
+}
+let yt,timer;
+function play(id){
+ if(!window.YT||!YT.Player){alert('הנגן עוד נטען. בדקו את החיבור לאינטרנט ונסו שוב.');return}
+ $('player').style.display='block';
+ const s=$('shield');s.className='';s.style.backgroundImage=`url(${thumb(id)})`;
+ const host=el('div');$('stage').replaceChildren(host);
+ yt=new YT.Player(host,{videoId:id,playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,fs:0,disablekb:1,iv_load_policy:3},events:{
+  onReady:e=>{e.target.playVideo();timer=setTimeout(()=>s.classList.add('stuck'),2500)},
+  onStateChange:e=>{if(e.data===1){clearTimeout(timer);s.className='playing'}else if(e.data===2)s.className='';else if(e.data===0)stop()},
+  onError:()=>{alert('אי אפשר להציג את הסרטון הזה באתר.');stop()}
+ }});
+}
+function stop(){clearTimeout(timer);if(yt)yt.destroy();yt=null;$('stage').replaceChildren();$('player').style.display='none'}
+$('shield').onclick=()=>{if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
+$('back').onclick=stop;
+$('gear').onclick=()=>{
+ let pin=null;try{pin=localStorage.getItem('pin')}catch{}
+ const got=prompt(pin?'קוד הורים':'בחרו קוד הורים חדש');
+ if(!got)return;
+ if(!pin){try{localStorage.setItem('pin',got)}catch{}}else if(got!==pin)return;
+ $('parent').style.display='block';
+};
+$('close').onclick=()=>$('parent').style.display='none';
+$('add').onclick=()=>{
+ const m=$('url').value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);
+ if(!m){$('msg').textContent='לא זוהה קישור. העתיקו קישור לסרטון מיוטיוב.';return}
+ if(videos.some(v=>v.id===m[1])){$('msg').textContent='הסרטון כבר ברשימה.';return}
+ videos.unshift({id:m[1],name:$('name').value.trim(),cat:$('cat').value});$('msg').textContent='הסרטון נוסף.';save();render();$('url').value=$('name').value='';
+};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.cat;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+function showPic(cat,url){const b=document.querySelector(`nav button[data-cat=${cat}]`);b.classList.add('pic');b.style.setProperty('--pic',`url("${url}")`)}
+['movie','video'].forEach(c=>{let u;try{u=localStorage.getItem('pic-'+c)}catch{}if(u)showPic(c,u)});
+document.querySelectorAll('[data-pic]').forEach(inp=>inp.onchange=()=>{
+ const f=inp.files[0];if(!f)return;const img=new Image(),src=URL.createObjectURL(f);
+ img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=320;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,320,320);
+  const u=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(src);showPic(inp.dataset.pic,u);
+  try{localStorage.setItem('pic-'+inp.dataset.pic,u);$('msg').textContent='התמונה נשמרה.'}catch{$('msg').textContent='לא הצלחנו לשמור את התמונה.'}};
+ img.onerror=()=>$('msg').textContent='לא הצלחנו לקרוא את התמונה. נסו תמונה אחרת.';
+ img.src=src;
+});
+render();
+</script>
+</body>
+</html>
